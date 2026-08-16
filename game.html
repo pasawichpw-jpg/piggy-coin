@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Piggy Coin - คำถาม</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="game.css">
+
+</head>
+
+<body class="menu-page">
+
+<div class="game-container">
+
+    <!-- หัวเกม -->
+
+    <div class="game-header">
+
+        <h1>🐷 Piggy Coin</h1>
+
+        <h3 id="levelText">
+            ระดับ
+        </h3>
+
+    </div>
+
+
+    <!-- ข้อมูลเกม -->
+
+    <div class="game-info">
+
+        <span id="questionNumber">
+            ข้อที่ 1 / 10
+        </span>
+
+        <span id="scoreText">
+            🪙 คะแนน : 0
+        </span>
+
+    </div>
+
+
+    <!-- คำถาม -->
+
+    <div class="question-card">
+
+        <h2 id="question">
+            กำลังโหลดคำถาม...
+        </h2>
+
+    </div>
+
+
+    <!-- ตัวเลือก -->
+
+    <div class="answers">
+
+        <button
+            id="btn1"
+            onclick="checkAnswer(0)">
+            ตัวเลือก 1
+        </button>
+
+        <button
+            id="btn2"
+            onclick="checkAnswer(1)">
+            ตัวเลือก 2
+        </button>
+
+        <button
+            id="btn3"
+            onclick="checkAnswer(2)">
+            ตัวเลือก 3
+        </button>
+
+        <button
+            id="btn4"
+            onclick="checkAnswer(3)">
+            ตัวเลือก 4
+        </button>
+
+    </div>
+
+
+    <!-- Popup ถูก / ผิด -->
+
+    <div id="popup" class="popup">
+
+        <div class="popup-box">
+
+            <div id="popupText">
+                ตอบถูก
+            </div>
+
+            <div id="answerExplain"
+                 class="answer-explain">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- สำคัญมาก:
+     questions.js ต้องอยู่ก่อน script.js -->
+
+<script src="questions.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
