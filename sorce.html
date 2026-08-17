@@ -1,42 +1,94 @@
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>คะแนนสะสม</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Piggy Coin - แหล่งอ้างอิง</title>
 
     <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
-<div class="container">
+    <div class="source-box">
 
-    <h1>🏆 คะแนนสะสม</h1>
+        <h1>
+            📚 แหล่งอ้างอิง
+        </h1>
 
-    <div class="card">
 
-        <h2 id="totalScore">คะแนนรวม : 0</h2>
+        <ul class="source-list">
 
-        <h2 id="totalCoin">🪙 เหรียญ : 0</h2>
+            <li>
 
-        <h2 id="highScore">⭐ คะแนนสูงสุด : 0</h2>
+                <span class="source-icon">
+                    🌐
+                </span>
 
-        <h2 id="playCount">🎮 เล่นทั้งหมด : 0 ครั้ง</h2>
+                <span>
+                    เว็บไซต์และข้อมูลความรู้ที่ใช้ในการจัดทำคำถาม
+                </span>
+
+            </li>
+
+
+            <li>
+
+                <span class="source-icon">
+                    📖
+                </span>
+
+                <span>
+                    หนังสือเรียนและเอกสารประกอบการเรียน
+                </span>
+
+            </li>
+
+
+            <li>
+
+                <span class="source-icon">
+                    🔎
+                </span>
+
+                <span>
+                    แหล่งข้อมูลออนไลน์สำหรับตรวจสอบความถูกต้องของข้อมูล
+                </span>
+
+            </li>
+
+
+            <li>
+
+                <span class="source-icon">
+                    🧠
+                </span>
+
+                <span>
+                    เนื้อหาความรู้ที่นำมาประยุกต์ใช้ในการสร้างเกม
+                </span>
+
+            </li>
+
+        </ul>
+
+
+        <button
+            class="source-back"
+            onclick="location.href='menu.html'">
+
+            ◀ กลับเมนู
+
+        </button>
 
     </div>
 
-    <button onclick="resetScore()">
-        🔄 รีเซ็ตคะแนน
-    </button>
-
-    <button onclick="location.href='menu.html'">
-        ⬅ กลับเมนูหลัก
-    </button>
-
-</div>
-
-<script src="script.js"></script>
-
 </body>
+
 </html>

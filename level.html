@@ -1,39 +1,84 @@
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>เลือกระดับ - Piggy Coin</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Piggy Coin - เลือกระดับ</title>
 
     <link rel="stylesheet" href="style.css">
+
 </head>
+
 <body>
 
-<div class="container">
+    <div class="level-box">
 
-    <h1>🎮 เลือกระดับความยาก</h1>
+        <h1>🐷 เลือกระดับความยาก</h1>
 
-    <button onclick="selectLevel('easy')">
-        🟢 ง่าย
-    </button>
+        <div class="level-buttons">
 
-    <button onclick="selectLevel('medium')">
-        🟡 ปานกลาง
-    </button>
+            <!-- ง่าย -->
+            <button
+                class="easy-btn"
+                onclick="selectLevel('easy')">
 
-    <button onclick="selectLevel('hard')">
-        🔴 ยาก
-    </button>
+                🟢 ง่าย
 
-    <br><br>
+                <span class="level-stars">
+                    ⭐
+                </span>
 
-    <button onclick="location.href='menu.html'">
-        ⬅ กลับเมนูหลัก
-    </button>
+            </button>
 
-</div>
 
-<script src="script.js"></script>
+            <!-- ปานกลาง -->
+            <button
+                class="medium-btn"
+                onclick="selectLevel('medium')">
+
+                🟡 ปานกลาง
+
+                <span class="level-stars">
+                    ⭐⭐
+                </span>
+
+            </button>
+
+
+            <!-- ยาก -->
+            <button
+                class="hard-btn"
+                onclick="selectLevel('hard')">
+
+                🔴 ยาก
+
+                <span class="level-stars">
+                    ⭐⭐⭐
+                </span>
+
+            </button>
+
+        </div>
+
+
+        <button
+            class="back-btn"
+            onclick="location.href='menu.html'">
+
+            ◀ ย้อนกลับ
+
+        </button>
+
+    </div>
+
+
+    <script src="script.js"></script>
 
 </body>
+
 </html>
