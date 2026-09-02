@@ -1,6 +1,90 @@
+
 // ==========================================
-// PIGGY COIN
-// script.js
+// 📊 PIGGY COIN - ระบบคะแนนสะสม
+// ==========================================
+
+// สร้างข้อมูลเริ่มต้น
+
+if (localStorage.getItem("totalGames") === null) {
+    localStorage.setItem("totalGames", "0");
+}
+
+if (localStorage.getItem("totalCorrectAnswers") === null) {
+    localStorage.setItem("totalCorrectAnswers", "0");
+}
+
+if (localStorage.getItem("totalQuestionsAnswered") === null) {
+    localStorage.setItem("totalQuestionsAnswered", "0");
+}
+
+if (localStorage.getItem("totalScoreAll") === null) {
+    localStorage.setItem("totalScoreAll", "0");
+}// ========================================
+// 🪙 PIGGY COIN - ระบบเหรียญกลาง
+// ========================================
+
+// สร้างเหรียญเริ่มต้น
+if (localStorage.getItem("coins") === null) {
+    localStorage.setItem("coins", "0");
+}
+
+// ดึงจำนวนเหรียญ
+function getCoins() {
+    return Number(localStorage.getItem("coins")) || 0;
+}
+
+// เพิ่มเหรียญ
+function addCoins(amount) {
+
+    let coins = getCoins();
+
+    coins += amount;
+
+    localStorage.setItem("coins", coins);
+
+    console.log("เหรียญปัจจุบัน:", coins);
+}
+
+// ใช้เหรียญ
+function spendCoins(amount) {
+
+    let coins = getCoins();
+
+    if (coins < amount) {
+        return false;
+    }
+
+    coins -= amount;
+
+    localStorage.setItem("coins", coins);
+
+    return true;
+}
+
+// อัปเดตจำนวนเหรียญบนหน้าเว็บ
+function updateCoinDisplay() {
+
+    const coins = getCoins();
+
+    const shopCoins = document.getElementById("shopCoins");
+
+    if (shopCoins) {
+        shopCoins.textContent = coins;
+    }
+
+    const totalCoinShow =
+        document.getElementById("totalCoinShow");
+
+    if (totalCoinShow) {
+        totalCoinShow.textContent = coins;
+    }
+
+}
+
+
+// ==========================================
+// 🐷 PIGGY COIN
+// SCRIPT.JS
 // ==========================================
 
 
@@ -13,9 +97,7 @@ const startBtn = document.getElementById("startBtn");
 if (startBtn) {
 
     startBtn.addEventListener("click", function () {
-
         window.location.href = "menu.html";
-
     });
 
 }
@@ -27,19 +109,16 @@ if (startBtn) {
 
 function selectLevel(level) {
 
-    // บันทึกระดับ
     localStorage.setItem("level", level);
 
-    // เริ่มคะแนนใหม่
+    // คะแนนรอบใหม่
     localStorage.setItem("score", "0");
 
-    // เริ่มเหรียญใหม่ของเกมรอบนี้
+    // เหรียญที่ได้ในรอบนี้
     localStorage.setItem("coin", "0");
 
-    // เริ่มข้อที่ 1
     localStorage.setItem("currentIndex", "0");
 
-    // ไปหน้าคำถาม
     window.location.href = "game.html";
 
 }
@@ -65,11 +144,8 @@ let answerLocked = false;
 const questionElement =
     document.getElementById("question");
 
-
 if (questionElement) {
-
     startGame();
-
 }
 
 
@@ -79,12 +155,8 @@ if (questionElement) {
 
 function startGame() {
 
-    // ดึงระดับที่เลือก
     const level =
         localStorage.getItem("level");
-
-
-    // ตรวจสอบระดับ
 
     if (level === "easy") {
 
@@ -106,42 +178,25 @@ function startGame() {
 
     else {
 
-        // ถ้าไม่ได้เลือกระดับ
         window.location.href = "level.html";
-
         return;
 
     }
 
 
-    // ======================================
     // สุ่มคำถาม
-    // ======================================
-
-    questions.sort(
-        function () {
-
-            return Math.random() - 0.5;
-
-        }
-    );
+    questions.sort(function () {
+        return Math.random() - 0.5;
+    });
 
 
-    // เอาแค่ 10 ข้อ
+    // เลือก 10 ข้อ
+    questions = questions.slice(0, 10);
 
-    questions =
-        questions.slice(0, 10);
-
-
-    // อ่านข้อปัจจุบัน
 
     currentIndex =
-        Number(
-            localStorage.getItem("currentIndex")
-        ) || 0;
+        Number(localStorage.getItem("currentIndex")) || 0;
 
-
-    // โหลดคำถาม
 
     loadQuestion();
 
@@ -154,48 +209,32 @@ function startGame() {
 
 function loadQuestion() {
 
-    // ตรวจว่าครบ 10 ข้อหรือยัง
-
     if (currentIndex >= 10) {
 
         finishGame();
-
         return;
 
     }
 
-
-    // เลือกคำถาม
 
     currentQuestion =
         questions[currentIndex];
 
 
-    // ถ้าไม่มีคำถาม
-
     if (!currentQuestion) {
 
-        console.error(
-            "ไม่พบคำถาม"
-        );
-
+        console.error("ไม่พบคำถาม");
         return;
 
     }
 
 
-    // ======================================
     // แสดงคำถาม
-    // ======================================
-
     questionElement.innerHTML =
         currentQuestion.question;
 
 
-    // ======================================
     // แสดงตัวเลือก
-    // ======================================
-
     document.getElementById("btn1").innerHTML =
         currentQuestion.choices[0];
 
@@ -209,15 +248,9 @@ function loadQuestion() {
         currentQuestion.choices[3];
 
 
-    // ======================================
-    // แสดงเลขข้อ
-    // ======================================
-
+    // เลขข้อ
     const questionNumber =
-        document.getElementById(
-            "questionNumber"
-        );
-
+        document.getElementById("questionNumber");
 
     if (questionNumber) {
 
@@ -229,21 +262,9 @@ function loadQuestion() {
     }
 
 
-    // ======================================
-    // แสดงคะแนน
-    // ======================================
-
     updateScore();
 
-
-    // ======================================
-    // แสดงระดับ
-    // ======================================
-
     showLevel();
-
-
-    // ปลดล็อกการตอบ
 
     answerLocked = false;
 
@@ -257,19 +278,12 @@ function loadQuestion() {
 function showLevel() {
 
     const levelText =
-        document.getElementById(
-            "levelText"
-        );
+        document.getElementById("levelText");
 
-
-    if (!levelText) {
-        return;
-    }
-
+    if (!levelText) return;
 
     const level =
         localStorage.getItem("level");
-
 
     if (level === "easy") {
 
@@ -302,25 +316,15 @@ function showLevel() {
 function updateScore() {
 
     const scoreText =
-        document.getElementById(
-            "scoreText"
-        );
+        document.getElementById("scoreText");
 
-
-    if (!scoreText) {
-        return;
-    }
-
+    if (!scoreText) return;
 
     const score =
-        Number(
-            localStorage.getItem("score")
-        ) || 0;
-
+        Number(localStorage.getItem("score")) || 0;
 
     scoreText.innerHTML =
-        "🪙 คะแนน : " +
-        score;
+        "🪙 คะแนน : " + score;
 
 }
 
@@ -331,94 +335,55 @@ function updateScore() {
 
 function checkAnswer(choice) {
 
-    // ถ้ากำลังแสดง Popup
-    // ห้ามกดซ้ำ
-
     if (answerLocked) {
-
         return;
-
     }
-
 
     answerLocked = true;
 
 
-    // ดึงคะแนนปัจจุบัน
-
     let score =
-        Number(
-            localStorage.getItem("score")
-        ) || 0;
+        Number(localStorage.getItem("score")) || 0;
 
-
-    // ดึงเหรียญ
 
     let coin =
-        Number(
-            localStorage.getItem("coin")
-        ) || 0;
+        Number(localStorage.getItem("coin")) || 0;
 
-
-    // ======================================
-    // ดึง Popup
-    // ======================================
 
     const popup =
-        document.getElementById(
-            "popup"
-        );
-
+        document.getElementById("popup");
 
     const popupText =
-        document.getElementById(
-            "popupText"
-        );
-
+        document.getElementById("popupText");
 
     const answerExplain =
-        document.getElementById(
-            "answerExplain"
-        );
+        document.getElementById("answerExplain");
 
-
-    // ======================================
-    // ตรวจว่าถูกหรือผิด
-    // ======================================
 
     if (
-        choice ===
-        currentQuestion.answer
+        choice === currentQuestion.answer
     ) {
 
-        // ==============================
-        // ตอบถูก
-        // ==============================
+        // ============================
+        // ✅ ตอบถูก
+        // ============================
 
         score += 10;
 
+        // เหรียญรอบนี้
         coin += 10;
 
-
-        // บันทึก
-
-        localStorage.setItem(
-            "score",
-            score
-        );
+        // 🪙 เหรียญสะสมสำหรับร้านค้า
+        addCoins(10);
 
 
-        localStorage.setItem(
-            "coin",
-            coin
-        );
+        localStorage.setItem("score", score);
 
+        localStorage.setItem("coin", coin);
 
-        // Popup
 
         popupText.innerHTML =
             "✅ ตอบถูก!";
-
 
         popupText.style.color =
             "green";
@@ -432,19 +397,16 @@ function checkAnswer(choice) {
 
     else {
 
-        // ==============================
-        // ตอบผิด
-        // ==============================
+        // ============================
+        // ❌ ตอบผิด
+        // ============================
 
         popupText.innerHTML =
             "❌ ตอบผิด";
 
-
         popupText.style.color =
             "red";
 
-
-        // แสดงเฉลย
 
         answerExplain.innerHTML =
             "💡 <b>เฉลย</b><br><br>" +
@@ -460,54 +422,33 @@ function checkAnswer(choice) {
     }
 
 
-    // ======================================
-    // แสดงคะแนนใหม่
-    // ======================================
-
     updateScore();
 
 
-    // ======================================
-    // เปิด Popup
-    // ======================================
-
-    popup.style.display =
-        "flex";
+    if (popup) {
+        popup.style.display = "flex";
+    }
 
 
-    // ======================================
-    // รอ 2.5 วินาที
-    // แล้วไปข้อถัดไป
-    // ======================================
+    setTimeout(function () {
 
-    setTimeout(
-        function () {
-
-            popup.style.display =
-                "none";
+        if (popup) {
+            popup.style.display = "none";
+        }
 
 
-            // เพิ่มเลขข้อ
-
-            currentIndex++;
+        currentIndex++;
 
 
-            // บันทึกข้อปัจจุบัน
-
-            localStorage.setItem(
-                "currentIndex",
-                currentIndex
-            );
+        localStorage.setItem(
+            "currentIndex",
+            currentIndex
+        );
 
 
-            // โหลดข้อใหม่
+        loadQuestion();
 
-            loadQuestion();
-
-        },
-
-        2500
-    );
+    }, 2500);
 
 }
 
@@ -518,23 +459,13 @@ function checkAnswer(choice) {
 
 function finishGame() {
 
-    // ดึงคะแนน
-
     const score =
-        Number(
-            localStorage.getItem("score")
-        ) || 0;
+        Number(localStorage.getItem("score")) || 0;
 
-
-    // ดึงคะแนนสูงสุด
 
     const oldHighScore =
-        Number(
-            localStorage.getItem("highScore")
-        ) || 0;
+        Number(localStorage.getItem("highScore")) || 0;
 
-
-    // ถ้าคะแนนใหม่สูงกว่า
 
     if (score > oldHighScore) {
 
@@ -546,15 +477,11 @@ function finishGame() {
     }
 
 
-    // รีเซ็ตข้อสำหรับการเล่นครั้งต่อไป
-
     localStorage.setItem(
         "currentIndex",
         "0"
     );
 
-
-    // ไปหน้าสรุป
 
     window.location.href =
         "summary.html";
@@ -567,23 +494,16 @@ function finishGame() {
 // ==========================================
 
 const scoreShow =
-    document.getElementById(
-        "scoreShow"
-    );
-
+    document.getElementById("scoreShow");
 
 const coinShow =
-    document.getElementById(
-        "coinShow"
-    );
+    document.getElementById("coinShow");
 
 
 if (scoreShow) {
 
     const score =
-        Number(
-            localStorage.getItem("score")
-        ) || 0;
+        Number(localStorage.getItem("score")) || 0;
 
 
     scoreShow.innerHTML =
@@ -597,13 +517,11 @@ if (scoreShow) {
 if (coinShow) {
 
     const coin =
-        Number(
-            localStorage.getItem("coin")
-        ) || 0;
+        Number(localStorage.getItem("coin")) || 0;
 
 
     coinShow.innerHTML =
-        "🪙 เหรียญ : " +
+        "🪙 เหรียญที่ได้รอบนี้ : " +
         coin;
 
 }
@@ -614,49 +532,33 @@ if (coinShow) {
 // ==========================================
 
 const totalScore =
-    document.getElementById(
-        "totalScore"
-    );
-
+    document.getElementById("totalScore");
 
 const totalCoin =
-    document.getElementById(
-        "totalCoin"
-    );
-
+    document.getElementById("totalCoin");
 
 const highScore =
-    document.getElementById(
-        "highScore"
-    );
+    document.getElementById("highScore");
 
 
 if (totalScore) {
 
     const score =
-        Number(
-            localStorage.getItem("score")
-        ) || 0;
+        Number(localStorage.getItem("score")) || 0;
 
 
     totalScore.innerHTML =
-        "🏆 คะแนน : " +
-        score;
+        "🏆 คะแนน : " + score;
 
 }
 
 
 if (totalCoin) {
 
-    const coin =
-        Number(
-            localStorage.getItem("coin")
-        ) || 0;
-
-
+    // ใช้เหรียญสะสมจริง
     totalCoin.innerHTML =
-        "🪙 เหรียญ : " +
-        coin;
+        "🪙 เหรียญสะสม : " +
+        getCoins();
 
 }
 
@@ -664,9 +566,7 @@ if (totalCoin) {
 if (highScore) {
 
     const high =
-        Number(
-            localStorage.getItem("highScore")
-        ) || 0;
+        Number(localStorage.getItem("highScore")) || 0;
 
 
     highScore.innerHTML =
@@ -681,9 +581,7 @@ if (highScore) {
 // ==========================================
 
 const playAgain =
-    document.getElementById(
-        "playAgain"
-    );
+    document.getElementById("playAgain");
 
 
 if (playAgain) {
@@ -693,23 +591,14 @@ if (playAgain) {
 
         function () {
 
-            localStorage.setItem(
-                "score",
-                "0"
-            );
+            localStorage.setItem("score", "0");
 
-
-            localStorage.setItem(
-                "coin",
-                "0"
-            );
-
+            localStorage.setItem("coin", "0");
 
             localStorage.setItem(
                 "currentIndex",
                 "0"
             );
-
 
             window.location.href =
                 "level.html";
@@ -726,9 +615,7 @@ if (playAgain) {
 // ==========================================
 
 const homeBtn =
-    document.getElementById(
-        "homeBtn"
-    );
+    document.getElementById("homeBtn");
 
 
 if (homeBtn) {
@@ -746,3 +633,424 @@ if (homeBtn) {
     );
 
 }
+
+
+// ==========================================
+// 🛒 PIGGY COIN SHOP SYSTEM
+// ==========================================
+
+
+// ==========================================
+// 🛍️ รายการสินค้า
+// ของเดิม + ของใหม่
+// ==========================================
+
+const shopItems = {
+
+    // =============================
+    // 🎀 ของเดิม
+    // =============================
+
+    bow: {
+        icon: "🎀",
+        name: "โบว์น่ารัก"
+    },
+
+    crown: {
+        icon: "👑",
+        name: "มงกุฎทอง"
+    },
+
+    glasses: {
+        icon: "🕶️",
+        name: "แว่นสุดเท่"
+    },
+
+    rainbow: {
+        icon: "🌈",
+        name: "ธีมสายรุ้ง"
+    },
+
+
+    // =============================
+    // ✨ ของใหม่
+    // =============================
+
+    hat: {
+        icon: "🎩",
+        name: "หมวกสุดหรู"
+    },
+
+    cap: {
+        icon: "🧢",
+        name: "หมวกแก๊ปสุดเท่"
+    },
+
+    flower: {
+        icon: "🌸",
+        name: "ดอกไม้ซากุระ"
+    },
+
+    star: {
+        icon: "⭐",
+        name: "ดาวนำโชค"
+    },
+
+    heart: {
+        icon: "💖",
+        name: "หัวใจแห่งโชค"
+    },
+
+    diamond: {
+        icon: "💎",
+        name: "เพชร Piggy"
+    },
+
+    magic: {
+        icon: "🪄",
+        name: "ไม้กายสิทธิ์"
+    },
+
+    rocket: {
+        icon: "🚀",
+        name: "จรวด Piggy"
+    },
+
+    fire: {
+        icon: "🔥",
+        name: "ไฟแห่งพลัง"
+    },
+
+    rainbowHat: {
+        icon: "🌈🎩",
+        name: "หมวกสายรุ้ง"
+    },
+
+    party: {
+        icon: "🥳",
+        name: "ปาร์ตี้ Piggy"
+    },
+
+    unicorn: {
+        icon: "🦄",
+        name: "ยูนิคอร์นพิเศษ"
+    }
+
+};
+
+
+// ==========================================
+// 🛒 โหลดร้านค้า
+// ==========================================
+
+function loadShop() {
+
+    updateCoinDisplay();
+
+    updateShopButtons();
+
+    loadEquippedItem();
+
+}
+
+
+// ==========================================
+// 💰 ซื้อสินค้า
+// ==========================================
+
+function buyShopItem(itemId, price, itemName) {
+
+    const owned =
+        localStorage.getItem(
+            "owned_" + itemId
+        ) === "true";
+
+
+    // มีของแล้ว → ใช้งาน
+    if (owned) {
+
+        equipItem(itemId);
+
+
+        showShopPopup(
+            "🎒",
+            "กำลังใช้งาน!",
+            "คุณกำลังใช้ " + itemName
+        );
+
+        return;
+
+    }
+
+
+    // ใช้เหรียญสะสม
+    const success =
+        spendCoins(price);
+
+
+    // เหรียญไม่พอ
+    if (!success) {
+
+        const coins = getCoins();
+
+
+        showShopPopup(
+            "😢",
+            "เหรียญไม่พอ!",
+            "คุณมี " +
+            coins +
+            " 🪙 แต่สินค้านี้ราคา " +
+            price +
+            " 🪙"
+        );
+
+        return;
+
+    }
+
+
+    // ซื้อสำเร็จ
+    localStorage.setItem(
+        "owned_" + itemId,
+        "true"
+    );
+
+
+    // ใส่ของทันที
+    equipItem(itemId);
+
+
+    // อัปเดตเหรียญ
+    updateCoinDisplay();
+
+
+    // อัปเดตปุ่ม
+    updateShopButtons();
+
+
+    showShopPopup(
+        "🎉",
+        "ซื้อสำเร็จ!",
+        "คุณได้รับ " + itemName
+    );
+
+}
+
+
+// ==========================================
+// 🎒 ใส่ของตกแต่ง
+// ==========================================
+
+function equipItem(itemId) {
+
+    const item = shopItems[itemId];
+
+    if (!item) return;
+
+
+    localStorage.setItem(
+        "equippedItem",
+        itemId
+    );
+
+
+    loadEquippedItem();
+
+}
+
+
+// ==========================================
+// 🐷 โหลดของที่กำลังใช้งาน
+// ==========================================
+
+function loadEquippedItem() {
+
+    const equipped =
+        localStorage.getItem(
+            "equippedItem"
+        );
+
+
+    const accessory =
+        document.getElementById(
+            "piggyAccessory"
+        );
+
+
+    const equippedText =
+        document.getElementById(
+            "equippedText"
+        );
+
+
+    if (!accessory || !equippedText) {
+        return;
+    }
+
+
+    if (
+        equipped &&
+        shopItems[equipped]
+    ) {
+
+        accessory.textContent =
+            shopItems[equipped].icon;
+
+
+        equippedText.textContent =
+            "กำลังใช้งาน: " +
+            shopItems[equipped].name;
+
+    }
+
+    else {
+
+        accessory.textContent = "";
+
+        equippedText.textContent =
+            "ยังไม่ได้ใส่ของตกแต่ง";
+
+    }
+
+}
+
+
+// ==========================================
+// 🔘 อัปเดตปุ่มสินค้า
+// ==========================================
+
+function updateShopButtons() {
+
+    Object.keys(shopItems).forEach(
+        function (itemId) {
+
+            const button =
+                document.getElementById(
+                    "buy-" + itemId
+                );
+
+
+            if (!button) {
+                return;
+            }
+
+
+            const owned =
+                localStorage.getItem(
+                    "owned_" + itemId
+                ) === "true";
+
+
+            if (owned) {
+
+                button.textContent =
+                    "🎒 ใช้งาน";
+
+                button.classList.add(
+                    "owned-button"
+                );
+
+            }
+
+        }
+    );
+
+}
+
+
+// ==========================================
+// 🔔 Popup ร้านค้า
+// ==========================================
+
+function showShopPopup(
+    icon,
+    title,
+    message
+) {
+
+    const popup =
+        document.getElementById(
+            "shopPopup"
+        );
+
+    const popupIcon =
+        document.getElementById(
+            "popupIcon"
+        );
+
+    const popupTitle =
+        document.getElementById(
+            "popupTitle"
+        );
+
+    const popupMessage =
+        document.getElementById(
+            "popupMessage"
+        );
+
+
+    if (!popup) return;
+
+
+    if (popupIcon) {
+        popupIcon.textContent = icon;
+    }
+
+    if (popupTitle) {
+        popupTitle.textContent = title;
+    }
+
+    if (popupMessage) {
+        popupMessage.textContent = message;
+    }
+
+
+    popup.classList.add("show-popup");
+
+}
+
+
+// ==========================================
+// ❌ ปิด Popup ร้านค้า
+// ==========================================
+
+function closeShopPopup() {
+
+    const popup =
+        document.getElementById(
+            "shopPopup"
+        );
+
+    if (popup) {
+        popup.classList.remove("show-popup");
+    }
+
+}
+
+
+// ==========================================
+// 🚀 เริ่มระบบเมื่อหน้าเว็บโหลดเสร็จ
+// ==========================================
+
+document.addEventListener(
+    "DOMContentLoaded",
+
+    function () {
+
+        // อัปเดตเหรียญทุกหน้า
+        updateCoinDisplay();
+
+
+        // ถ้าเป็นหน้าร้านค้า
+        if (
+            document.getElementById(
+                "shopCoins"
+            )
+        ) {
+
+            loadShop();
+
+        }
+
+    }
+);

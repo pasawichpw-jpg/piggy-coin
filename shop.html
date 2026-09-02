@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Piggy Coin - ร้านค้า</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+    <!-- ☁️ เมฆตกแต่ง -->
+    <div class="shop-decoration cloud-shop-1">☁️</div>
+    <div class="shop-decoration cloud-shop-2">☁️</div>
+    <div class="shop-decoration star-shop-1">⭐</div>
+    <div class="shop-decoration star-shop-2">✨</div>
+    <div class="shop-decoration coin-shop-1">🪙</div>
+
+
+    <!-- 🛒 กล่องร้านค้า -->
+
+    <main class="shop-container">
+
+        <!-- หัวร้าน -->
+
+        <div class="shop-header">
+
+            <div class="shop-title">
+
+                <span class="shop-cart">🛒</span>
+
+                <div>
+                    <h1>Piggy Shop</h1>
+                    <p>ใช้เหรียญของคุณซื้อของสุดพิเศษ!</p>
+                </div>
+
+            </div>
+
+
+            <!-- จำนวนเหรียญ -->
+
+            <div class="coin-wallet">
+
+                <span class="wallet-icon">🪙</span>
+
+                <div>
+                    <small>เหรียญของคุณ</small>
+
+                    <strong id="shopCoins">0</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ตัวละคร -->
+
+        <section class="piggy-preview">
+
+            <div class="preview-label">
+                🐷 ตัวละครของคุณ
+            </div>
+
+
+            <div class="piggy-character">
+
+                <div id="piggyAccessory" class="piggy-accessory"></div>
+
+                <div class="piggy-body">
+                    🐷
+                </div>
+
+            </div>
+
+
+            <p id="equippedText">
+                ยังไม่ได้ใส่ของตกแต่ง
+            </p>
+
+        </section>
+
+
+        <!-- หมวดสินค้า -->
+
+        <div class="shop-section-title">
+            ✨ ของตกแต่ง
+        </div>
+
+
+        <section class="shop-grid">
+
+
+            <!-- 🎀 โบว์ -->
+
+            <article class="shop-card">
+
+                <div class="item-badge">
+                    POPULAR
+                </div>
+
+                <div class="shop-item-icon">
+                    🎀
+                </div>
+
+                <h2>โบว์น่ารัก</h2>
+
+                <p>
+                    เพิ่มความน่ารักให้ Piggy!
+                </p>
+
+                <div class="item-price">
+                    🪙 50
+                </div>
+
+                <button id="buy-bow"
+                    onclick="buyShopItem('bow', 50, '🎀 โบว์น่ารัก')">
+
+                    ซื้อ 🎀
+
+                </button>
+
+            </article>
+
+
+            <!-- 👑 มงกุฎ -->
+
+            <article class="shop-card">
+
+                <div class="shop-item-icon">
+                    👑
+                </div>
+
+                <h2>มงกุฎทอง</h2>
+
+                <p>
+                    Piggy ผู้เป็นราชา!
+                </p>
+
+                <div class="item-price">
+                    🪙 100
+                </div>
+
+                <button id="buy-crown"
+                    onclick="buyShopItem('crown', 100, '👑 มงกุฎทอง')">
+
+                    ซื้อ 👑
+
+                </button>
+
+            </article>
+
+
+            <!-- 🕶️ แว่น -->
+
+            <article class="shop-card">
+
+                <div class="shop-item-icon">
+                    🕶️
+                </div>
+
+                <h2>แว่นสุดเท่</h2>
+
+                <p>
+                    เพิ่มความเท่ให้ Piggy!
+                </p>
+
+                <div class="item-price">
+                    🪙 150
+                </div>
+
+                <button id="buy-glasses"
+                    onclick="buyShopItem('glasses', 150, '🕶️ แว่นสุดเท่')">
+
+                    ซื้อ 🕶️
+
+                </button>
+
+            </article>
+
+
+            <!-- 🌈 ธีม -->
+
+            <article class="shop-card special-card">
+
+                <div class="item-badge special">
+                    SPECIAL
+                </div>
+
+                <div class="shop-item-icon">
+                    🌈
+                </div>
+
+                <h2>ธีมสายรุ้ง</h2>
+
+                <p>
+                    เปลี่ยนบรรยากาศเว็บไซต์!
+                </p>
+
+                <div class="item-price">
+                    🪙 200
+                </div>
+
+                <button id="buy-rainbow"
+                    onclick="buyShopItem('rainbow', 200, '🌈 ธีมสายรุ้ง')">
+
+                    ซื้อ 🌈
+
+                </button>
+
+            </article>
+
+        </section>
+
+
+        <!-- วิธีใช้ -->
+
+        <section class="shop-info">
+
+            💡 <strong>วิธีใช้:</strong>
+            ตอบคำถามให้ถูกเพื่อรับเหรียญ แล้วนำเหรียญมาใช้ซื้อของในร้านค้า!
+
+        </section>
+
+    </main>
+
+
+    <!-- 🏠 กลับเมนู -->
+
+    <button class="back-menu-btn"
+        onclick="location.href='menu.html'">
+
+        🏠 เมนู
+
+    </button>
+
+
+    <!-- 🔔 กล่องแจ้งเตือน -->
+
+    <div id="shopPopup" class="shop-popup">
+
+        <div class="popup-content">
+
+            <div id="popupIcon" class="popup-icon">
+                🎉
+            </div>
+
+            <h2 id="popupTitle">
+                ซื้อสำเร็จ!
+            </h2>
+
+            <p id="popupMessage"></p>
+
+            <button onclick="closeShopPopup()">
+                ตกลง
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
